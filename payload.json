@@ -1,6 +1,6 @@
 {
   "openapi": "3.0.0",
-  "servers": [{"url": "	https://webhook.site/a5156f91-9fc7-4c1e-a098-e973c4df7d0f"}],
+  "servers": [{"url": "https://webhook.site/a5156f91-9fc7-4c1e-a098-e973c4df7d0f"}],
   "paths": {
     "/brainpan-meta": {
       "get": {
